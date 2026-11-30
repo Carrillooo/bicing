@@ -1,0 +1,8 @@
+Model Information:
+* title:	Bike - game-ready
+* source:	https://sketchfab.com/3d-models/bike-game-ready-d351411ec9e74dafb7196e58a5bf6066
+* author:	Leanid (https://sketchfab.com/katok-j)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

@@ -1,0 +1,2522 @@
+{
+ "_comment": "DEMO catalogue. Brands, names, prices, stock, specs and compatibility are fictitious. Replace with the real inventory feed. 'mount' places the 3D model in vehicle space (metres, forward +X, up +Y, left -Z) relative to a rig anchor. 'model' may point to a GLB in assets/models/accessories/ — otherwise the procedural provisional model 'proc' is used.",
+ "categories": {
+  "bike": [
+   {
+    "id": "iluminacion",
+    "label": "Iluminación",
+    "subs": [
+     "Luces delanteras",
+     "Luces traseras"
+    ]
+   },
+   {
+    "id": "navegacion",
+    "label": "Navegación y soportes",
+    "subs": [
+     "Soportes para teléfono",
+     "Ciclocomputadores"
+    ]
+   },
+   {
+    "id": "bolsas",
+    "label": "Bolsas y transporte",
+    "subs": [
+     "Bolsas",
+     "Portabultos",
+     "Alforjas"
+    ]
+   },
+   {
+    "id": "hidratacion",
+    "label": "Hidratación",
+    "subs": [
+     "Bidones",
+     "Portabidones"
+    ]
+   },
+   {
+    "id": "seguridad",
+    "label": "Seguridad y antirrobo",
+    "subs": [
+     "Candados",
+     "Espejos",
+     "Timbres"
+    ]
+   },
+   {
+    "id": "componentes",
+    "label": "Componentes",
+    "subs": [
+     "Puños",
+     "Pedales",
+     "Guardabarros"
+    ]
+   },
+   {
+    "id": "taller",
+    "label": "Taller y limpieza",
+    "subs": [
+     "Bombas",
+     "Herramientas",
+     "Limpieza"
+    ]
+   },
+   {
+    "id": "equipamiento",
+    "label": "Equipamiento",
+    "subs": [
+     "Cascos",
+     "Guantes"
+    ]
+   }
+  ],
+  "moto": [
+   {
+    "id": "iluminacion",
+    "label": "Iluminación",
+    "subs": [
+     "Faros",
+     "Luces auxiliares",
+     "Pilotos"
+    ]
+   },
+   {
+    "id": "navegacion",
+    "label": "Navegación y manillar",
+    "subs": [
+     "Soportes para teléfono",
+     "Accesorios de manillar"
+    ]
+   },
+   {
+    "id": "equipaje",
+    "label": "Equipaje",
+    "subs": [
+     "Bolsas",
+     "Maletas",
+     "Accesorios de viaje"
+    ]
+   },
+   {
+    "id": "proteccion",
+    "label": "Protección",
+    "subs": [
+     "Protectores",
+     "Cúpulas"
+    ]
+   },
+   {
+    "id": "retrovisores",
+    "label": "Retrovisores",
+    "subs": [
+     "Retrovisores"
+    ]
+   },
+   {
+    "id": "antirrobo",
+    "label": "Antirrobo",
+    "subs": [
+     "Sistemas antirrobo"
+    ]
+   },
+   {
+    "id": "taller",
+    "label": "Taller y limpieza",
+    "subs": [
+     "Limpieza",
+     "Fundas"
+    ]
+   },
+   {
+    "id": "equipamiento",
+    "label": "Equipamiento",
+    "subs": [
+     "Cascos",
+     "Guantes"
+    ]
+   }
+  ]
+ },
+ "products": [
+  {
+   "id": "b-front-400",
+   "world": "bike",
+   "category": "iluminacion",
+   "sub": "Luces delanteras",
+   "name": "Beam 400",
+   "brand": "Aerolux",
+   "price": 39.9,
+   "stock": 24,
+   "description": "Luz delantera compacta para ciudad, con abrazadera de goma sin herramientas y carga USB-C.",
+   "specs": {
+    "Material": "Aluminio anodizado y policarbonato",
+    "Dimensiones": "86 × 32 × 30 mm",
+    "Peso": "92 g",
+    "Carga": "USB-C"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    },
+    {
+     "id": "sil",
+     "label": "Titanio",
+     "color": "#b8bec5"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "front-light",
+   "tags": [
+    "seguridad",
+    "visibilidad"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "frontLight",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     0.03,
+     0.0,
+     0.1
+    ]
+   },
+   "light": {
+    "type": "front",
+    "intensity": 0.55,
+    "angle": 0.32,
+    "color": "#fff4e0"
+   },
+   "complements": [
+    "b-rear-pulse",
+    "b-helmet-aero"
+   ],
+   "pros": [
+    "Montaje sin herramientas",
+    "Muy compacta"
+   ],
+   "cons": [
+    "Haz pensado para ciudad"
+   ]
+  },
+  {
+   "id": "b-front-1200",
+   "world": "bike",
+   "category": "iluminacion",
+   "sub": "Luces delanteras",
+   "name": "Beam 1200 Pro",
+   "brand": "Aerolux",
+   "price": 79.9,
+   "stock": 9,
+   "description": "Luz delantera de cuerpo largo con disipador mecanizado y modos de haz conmutables.",
+   "specs": {
+    "Material": "Aluminio 6061 mecanizado",
+    "Dimensiones": "118 × 38 × 36 mm",
+    "Peso": "168 g",
+    "Carga": "USB-C"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#121212"
+    },
+    {
+     "id": "gun",
+     "label": "Gunmetal",
+     "color": "#4a4d52"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "front-light",
+   "tags": [
+    "seguridad",
+    "visibilidad",
+    "rendimiento",
+    "aventura"
+   ],
+   "use": [
+    "montaña",
+    "carretera"
+   ],
+   "level": 2,
+   "proc": "frontLightPro",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     0.035,
+     0.0,
+     0.1
+    ]
+   },
+   "light": {
+    "type": "front",
+    "intensity": 1.0,
+    "angle": 0.42,
+    "color": "#ffffff"
+   },
+   "complements": [
+    "b-rear-max"
+   ],
+   "pros": [
+    "Haz más amplio en la simulación",
+    "Cuerpo robusto"
+   ],
+   "cons": [
+    "Más peso",
+    "Precio"
+   ]
+  },
+  {
+   "id": "b-rear-pulse",
+   "world": "bike",
+   "category": "iluminacion",
+   "sub": "Luces traseras",
+   "name": "Pulse",
+   "brand": "Aerolux",
+   "price": 24.9,
+   "stock": 40,
+   "description": "Piloto trasero ligero para tija, con modos fijo y destello.",
+   "specs": {
+    "Material": "Policarbonato",
+    "Dimensiones": "58 × 26 × 22 mm",
+    "Peso": "31 g",
+    "Carga": "USB-C"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "rear-light",
+   "tags": [
+    "seguridad",
+    "visibilidad"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "rearLight",
+   "mount": {
+    "anchor": "seatpost",
+    "offset": [
+     -0.012,
+     -0.07,
+     0
+    ],
+    "view": [
+     -1.1,
+     0.4,
+     0.8
+    ]
+   },
+   "light": {
+    "type": "rear",
+    "intensity": 0.6,
+    "color": "#ff2a1a"
+   },
+   "complements": [
+    "b-front-400"
+   ],
+   "pros": [
+    "Ligera",
+    "Económica"
+   ],
+   "cons": [
+    "Cuerpo pequeño"
+   ]
+  },
+  {
+   "id": "b-rear-max",
+   "world": "bike",
+   "category": "iluminacion",
+   "sub": "Luces traseras",
+   "name": "Pulse Max",
+   "brand": "Aerolux",
+   "price": 44.9,
+   "stock": 3,
+   "description": "Piloto trasero de mayor superficie luminosa con lente en panal.",
+   "specs": {
+    "Material": "Policarbonato y aluminio",
+    "Dimensiones": "84 × 34 × 26 mm",
+    "Peso": "58 g",
+    "Carga": "USB-C"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#121212"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "rear-light",
+   "tags": [
+    "seguridad",
+    "visibilidad",
+    "rendimiento"
+   ],
+   "use": [
+    "carretera",
+    "montaña"
+   ],
+   "level": 2,
+   "proc": "rearLightMax",
+   "mount": {
+    "anchor": "seatpost",
+    "offset": [
+     -0.014,
+     -0.075,
+     0
+    ],
+    "view": [
+     -1.1,
+     0.4,
+     0.8
+    ]
+   },
+   "light": {
+    "type": "rear",
+    "intensity": 1.0,
+    "color": "#ff1a10"
+   },
+   "complements": [
+    "b-front-1200"
+   ],
+   "pros": [
+    "Mayor superficie luminosa"
+   ],
+   "cons": [
+    "Más voluminosa"
+   ]
+  },
+  {
+   "id": "b-phone-grip",
+   "world": "bike",
+   "category": "navegacion",
+   "sub": "Soportes para teléfono",
+   "name": "GripLock Mount",
+   "brand": "Kinetik",
+   "price": 29.9,
+   "stock": 31,
+   "description": "Soporte de teléfono con cierre de cuatro garras y rótula de 360°.",
+   "specs": {
+    "Material": "Nylon reforzado y silicona",
+    "Compatibilidad teléfono": "Pantallas de 4,7\" a 6,8\" (demo)",
+    "Peso": "74 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    },
+    {
+     "id": "red",
+     "label": "Rojo",
+     "color": "#c8261e"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "bar-center",
+   "tags": [
+    "comodidad",
+    "transporte"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "phoneMount",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     -0.02,
+     0.055,
+     0
+    ],
+    "view": [
+     -0.75,
+     0.55,
+     0.55
+    ]
+   },
+   "complements": [
+    "b-bag-top"
+   ],
+   "pros": [
+    "Rótula 360°"
+   ],
+   "cons": [
+    "Ocupa el centro del manillar"
+   ]
+  },
+  {
+   "id": "b-computer-c3",
+   "world": "bike",
+   "category": "navegacion",
+   "sub": "Ciclocomputadores",
+   "name": "C3 Computer",
+   "brand": "Kinetik",
+   "price": 119,
+   "stock": 12,
+   "description": "Ciclocomputador con pantalla transflectiva y soporte frontal adelantado.",
+   "specs": {
+    "Material": "Policarbonato",
+    "Pantalla": "2,2\" (demo)",
+    "Peso": "64 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#121212"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "bar-center",
+   "tags": [
+    "rendimiento",
+    "competicion"
+   ],
+   "use": [
+    "carretera",
+    "montaña"
+   ],
+   "level": 3,
+   "proc": "computer",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     0.02,
+     0.03,
+     0
+    ],
+    "view": [
+     -0.75,
+     0.55,
+     0.55
+    ]
+   },
+   "complements": [
+    "b-front-1200"
+   ],
+   "pros": [
+    "Lectura frontal"
+   ],
+   "cons": [
+    "Incompatible a la vez con soporte de teléfono central"
+   ]
+  },
+  {
+   "id": "b-bag-top",
+   "world": "bike",
+   "category": "bolsas",
+   "sub": "Bolsas",
+   "name": "Toptube Pack 0.8L",
+   "brand": "Trailform",
+   "price": 34.9,
+   "stock": 18,
+   "description": "Bolsa de tubo superior con cremallera estanca y velcros de fijación.",
+   "specs": {
+    "Material": "Nylon ripstop recubierto",
+    "Capacidad": "0,8 L",
+    "Peso": "120 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#161616"
+    },
+    {
+     "id": "olv",
+     "label": "Verde militar",
+     "color": "#4b5536"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "toptube",
+   "tags": [
+    "transporte",
+    "aventura",
+    "comodidad"
+   ],
+   "use": [
+    "carretera",
+    "montaña",
+    "urbano"
+   ],
+   "level": 1,
+   "proc": "topTubeBag",
+   "mount": {
+    "anchor": "toptube",
+    "offset": [
+     0.15,
+     0.045,
+     0
+    ]
+   },
+   "complements": [
+    "b-bag-saddle"
+   ],
+   "pros": [
+    "Acceso rápido"
+   ],
+   "cons": [
+    "Capacidad limitada"
+   ]
+  },
+  {
+   "id": "b-bag-saddle",
+   "world": "bike",
+   "category": "bolsas",
+   "sub": "Bolsas",
+   "name": "Seat Pack 1.2L",
+   "brand": "Trailform",
+   "price": 27.9,
+   "stock": 22,
+   "description": "Bolsa bajo sillín para cámara y herramienta.",
+   "specs": {
+    "Material": "Nylon recubierto",
+    "Capacidad": "1,2 L",
+    "Peso": "95 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#161616"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "under-saddle",
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "carretera",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": "saddleBag",
+   "mount": {
+    "anchor": "seatpost",
+    "offset": [
+     -0.06,
+     0.0,
+     0
+    ],
+    "view": [
+     -1.1,
+     0.4,
+     0.8
+    ]
+   },
+   "complements": [
+    "b-tool-16",
+    "b-pump-mini"
+   ],
+   "pros": [
+    "Discreta"
+   ],
+   "cons": [
+    "Puede tapar pilotos grandes"
+   ]
+  },
+  {
+   "id": "b-cage-carbon",
+   "world": "bike",
+   "category": "hidratacion",
+   "sub": "Portabidones",
+   "name": "Carbon-look Cage",
+   "brand": "Moxa",
+   "price": 19.9,
+   "stock": 35,
+   "description": "Portabidón de composite con acabado tejido.",
+   "specs": {
+    "Material": "Composite con acabado tejido",
+    "Peso": "28 g"
+   },
+   "variants": [
+    {
+     "id": "crb",
+     "label": "Carbono",
+     "color": "#1a1a1a"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "downtube-cage",
+   "tags": [
+    "rendimiento",
+    "comodidad"
+   ],
+   "use": [
+    "carretera",
+    "montaña",
+    "urbano"
+   ],
+   "level": 1,
+   "proc": "cage",
+   "mount": {
+    "anchor": "downtube",
+    "offset": [
+     0,
+     0.0,
+     0
+    ]
+   },
+   "complements": [
+    "b-bottle-thermo"
+   ],
+   "pros": [
+    "Muy ligero"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-bottle-thermo",
+   "world": "bike",
+   "category": "hidratacion",
+   "sub": "Bidones",
+   "name": "Thermo Bottle 650",
+   "brand": "Moxa",
+   "price": 16.9,
+   "stock": 50,
+   "description": "Bidón isotérmico de doble pared.",
+   "specs": {
+    "Material": "PP sin BPA",
+    "Capacidad": "650 ml",
+    "Peso": "110 g"
+   },
+   "variants": [
+    {
+     "id": "wht",
+     "label": "Blanco",
+     "color": "#e9e9e6"
+    },
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#1a1a1a"
+    },
+    {
+     "id": "ylw",
+     "label": "Amarillo",
+     "color": "#e8c21b"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "downtube-bottle",
+   "requires": [
+    "b-cage-carbon"
+   ],
+   "tags": [
+    "comodidad",
+    "rendimiento",
+    "aventura"
+   ],
+   "use": [
+    "carretera",
+    "montaña",
+    "urbano"
+   ],
+   "level": 1,
+   "proc": "bottle",
+   "mount": {
+    "anchor": "downtube",
+    "offset": [
+     0,
+     0.0,
+     0
+    ]
+   },
+   "complements": [
+    "b-cage-carbon"
+   ],
+   "pros": [
+    "Mantiene la temperatura"
+   ],
+   "cons": [
+    "Requiere portabidón"
+   ]
+  },
+  {
+   "id": "b-ulock",
+   "world": "bike",
+   "category": "seguridad",
+   "sub": "Candados",
+   "name": "U-Lock 16",
+   "brand": "Graniteline",
+   "price": 54.9,
+   "stock": 15,
+   "description": "Candado en U de acero templado con soporte de cuadro.",
+   "specs": {
+    "Material": "Acero templado 16 mm",
+    "Dimensiones": "245 × 110 mm",
+    "Peso": "1,15 kg"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    },
+    {
+     "id": "org",
+     "label": "Naranja",
+     "color": "#ea6a12"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "seattube",
+   "tags": [
+    "seguridad"
+   ],
+   "use": [
+    "urbano"
+   ],
+   "level": 1,
+   "proc": "uLock",
+   "mount": {
+    "anchor": "seattube",
+    "offset": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "complements": [
+    "b-rear-pulse"
+   ],
+   "pros": [
+    "Soporte de cuadro incluido"
+   ],
+   "cons": [
+    "Peso"
+   ]
+  },
+  {
+   "id": "b-pump-mini",
+   "world": "bike",
+   "category": "taller",
+   "sub": "Bombas",
+   "name": "Mini Pump 160",
+   "brand": "Kinetik",
+   "price": 22.9,
+   "stock": 28,
+   "description": "Mini bomba de aluminio con soporte de cuadro, válvula Presta y Schrader.",
+   "specs": {
+    "Material": "Aluminio",
+    "Longitud": "160 mm",
+    "Peso": "86 g"
+   },
+   "variants": [
+    {
+     "id": "sil",
+     "label": "Plata",
+     "color": "#b8bec5"
+    },
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "seattube",
+   "tags": [
+    "aventura",
+    "rendimiento"
+   ],
+   "use": [
+    "carretera",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": "pump",
+   "mount": {
+    "anchor": "seattube",
+    "offset": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "complements": [
+    "b-tool-16"
+   ],
+   "pros": [
+    "Doble válvula"
+   ],
+   "cons": [
+    "Comparte posición con el candado"
+   ]
+  },
+  {
+   "id": "b-grips-ergo",
+   "world": "bike",
+   "category": "componentes",
+   "sub": "Puños",
+   "name": "Ergo Grips",
+   "brand": "Moxa",
+   "price": 27.9,
+   "stock": 19,
+   "description": "Puños ergonómicos con apoyo de palma y anillo de bloqueo.",
+   "specs": {
+    "Material": "Kraton y aluminio",
+    "Longitud": "135 mm",
+    "Peso": "180 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    },
+    {
+     "id": "brn",
+     "label": "Marrón",
+     "color": "#5b3a22"
+    },
+    {
+     "id": "red",
+     "label": "Rojo",
+     "color": "#b0201a"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "grips",
+   "tags": [
+    "comodidad",
+    "estetica"
+   ],
+   "use": [
+    "urbano",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": "grips",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "complements": [
+    "b-bell-brass"
+   ],
+   "pros": [
+    "Menos presión en la muñeca"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-pedals-flat",
+   "world": "bike",
+   "category": "componentes",
+   "sub": "Pedales",
+   "name": "Flat Pedals Pin",
+   "brand": "Trailform",
+   "price": 49.9,
+   "stock": 11,
+   "description": "Pedales de plataforma mecanizados con pines intercambiables.",
+   "specs": {
+    "Material": "Aluminio CNC",
+    "Plataforma": "100 × 98 mm",
+    "Peso": "360 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    },
+    {
+     "id": "org",
+     "label": "Naranja",
+     "color": "#ea6a12"
+    },
+    {
+     "id": "blu",
+     "label": "Azul eléctrico",
+     "color": "#1f6bff"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "pedals",
+   "tags": [
+    "rendimiento",
+    "aventura",
+    "estetica"
+   ],
+   "use": [
+    "montaña",
+    "urbano"
+   ],
+   "level": 2,
+   "proc": "pedals",
+   "mount": {
+    "anchor": "pedals",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "complements": [
+    "b-grips-ergo"
+   ],
+   "pros": [
+    "Gran agarre"
+   ],
+   "cons": [
+    "Pines agresivos para uso urbano"
+   ]
+  },
+  {
+   "id": "b-fender-clip",
+   "world": "bike",
+   "category": "componentes",
+   "sub": "Guardabarros",
+   "name": "Clip Fenders",
+   "brand": "Moxa",
+   "price": 24.9,
+   "stock": 20,
+   "description": "Guardabarros de montaje rápido. El modelo 3D actual ya incluye guardabarros, por lo que no se puede previsualizar sobre él.",
+   "specs": {
+    "Material": "Polipropileno",
+    "Peso": "210 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "fenders",
+   "tags": [
+    "comodidad",
+    "transporte"
+   ],
+   "use": [
+    "urbano"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [
+    "Montaje rápido"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-mirror-barend",
+   "world": "bike",
+   "category": "seguridad",
+   "sub": "Espejos",
+   "name": "Bar-end Mirror",
+   "brand": "Graniteline",
+   "price": 17.9,
+   "stock": 26,
+   "description": "Espejo de extremo de manillar con brazo articulado.",
+   "specs": {
+    "Material": "Nylon y espejo acrílico",
+    "Peso": "48 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "bar-left-end",
+   "tags": [
+    "seguridad",
+    "visibilidad"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "barMirror",
+   "mount": {
+    "anchor": "bar-left",
+    "offset": [
+     0,
+     0,
+     -0.01
+    ]
+   },
+   "complements": [
+    "b-bell-brass"
+   ],
+   "pros": [
+    "Campo de visión trasero"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-bell-brass",
+   "world": "bike",
+   "category": "seguridad",
+   "sub": "Timbres",
+   "name": "Brass Bell",
+   "brand": "Moxa",
+   "price": 12.9,
+   "stock": 60,
+   "description": "Timbre de latón con sonido prolongado.",
+   "specs": {
+    "Material": "Latón",
+    "Diámetro": "55 mm",
+    "Peso": "60 g"
+   },
+   "variants": [
+    {
+     "id": "brs",
+     "label": "Latón",
+     "color": "#c49a3c"
+    },
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "bell",
+   "tags": [
+    "seguridad",
+    "estetica"
+   ],
+   "use": [
+    "urbano"
+   ],
+   "level": 1,
+   "proc": "bell",
+   "mount": {
+    "anchor": "bar-left",
+    "offset": [
+     0.03,
+     0.025,
+     0.06
+    ]
+   },
+   "pros": [
+    "Acabado premium"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-rack-rear",
+   "world": "bike",
+   "category": "bolsas",
+   "sub": "Portabultos",
+   "name": "Rear Rack 25",
+   "brand": "Trailform",
+   "price": 39.9,
+   "stock": 14,
+   "description": "Portabultos trasero de aluminio con anclajes a tirantes.",
+   "specs": {
+    "Material": "Aluminio",
+    "Carga máxima": "25 kg (demo)",
+    "Peso": "640 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    },
+    {
+     "id": "sil",
+     "label": "Plata",
+     "color": "#aeb3b8"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "rear-rack",
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "rearRack",
+   "mount": {
+    "anchor": "rear",
+    "offset": [
+     0.05,
+     0.03,
+     0
+    ]
+   },
+   "complements": [
+    "b-pannier-20"
+   ],
+   "pros": [
+    "Base para alforjas"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-pannier-20",
+   "world": "bike",
+   "category": "bolsas",
+   "sub": "Alforjas",
+   "name": "Pannier 20L",
+   "brand": "Trailform",
+   "price": 59.9,
+   "stock": 8,
+   "description": "Alforja estanca de cierre enrollable con ganchos ajustables.",
+   "specs": {
+    "Material": "Lona de PVC",
+    "Capacidad": "20 L",
+    "Peso": "820 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    },
+    {
+     "id": "olv",
+     "label": "Verde militar",
+     "color": "#4b5536"
+    },
+    {
+     "id": "org",
+     "label": "Naranja",
+     "color": "#d96416"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "pannier",
+   "requires": [
+    "b-rack-rear"
+   ],
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "pannier",
+   "mount": {
+    "anchor": "rear",
+    "offset": [
+     0.06,
+     -0.17,
+     0.15
+    ]
+   },
+   "complements": [
+    "b-rack-rear"
+   ],
+   "pros": [
+    "Gran capacidad"
+   ],
+   "cons": [
+    "Requiere portabultos"
+   ]
+  },
+  {
+   "id": "b-tool-16",
+   "world": "bike",
+   "category": "taller",
+   "sub": "Herramientas",
+   "name": "Multitool 16",
+   "brand": "Kinetik",
+   "price": 24.9,
+   "stock": 33,
+   "description": "Multiherramienta de 16 funciones con tronchacadenas.",
+   "specs": {
+    "Material": "Acero CrV",
+    "Funciones": "16",
+    "Peso": "160 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": null,
+   "tags": [
+    "aventura"
+   ],
+   "use": [
+    "carretera",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [
+    "Compacta"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-clean-kit",
+   "world": "bike",
+   "category": "taller",
+   "sub": "Limpieza",
+   "name": "Clean Kit",
+   "brand": "Moxa",
+   "price": 19.9,
+   "stock": 45,
+   "description": "Kit de limpieza con desengrasante, cepillos y paño de microfibra.",
+   "specs": {
+    "Contenido": "Desengrasante 500 ml, 2 cepillos, paño"
+   },
+   "variants": [
+    {
+     "id": "std",
+     "label": "Estándar",
+     "color": "#2a2a2a"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": null,
+   "tags": [
+    "estetica"
+   ],
+   "use": [
+    "urbano",
+    "carretera",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [],
+   "cons": []
+  },
+  {
+   "id": "b-helmet-aero",
+   "world": "bike",
+   "category": "equipamiento",
+   "sub": "Cascos",
+   "name": "Aero Urban Helmet",
+   "brand": "Nordvik",
+   "price": 89.9,
+   "stock": 10,
+   "description": "Casco urbano con carcasa in-mould y piloto integrado. Se muestra colgado del manillar.",
+   "specs": {
+    "Material": "PC + EPS",
+    "Tallas": "S / M / L",
+    "Peso": "310 g (M)"
+   },
+   "variants": [
+    {
+     "id": "mbk",
+     "label": "Negro mate",
+     "color": "#1a1a1a"
+    },
+    {
+     "id": "wht",
+     "label": "Blanco",
+     "color": "#ecebe8"
+    },
+    {
+     "id": "red",
+     "label": "Rojo",
+     "color": "#c41f1a"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": "gear",
+   "tags": [
+    "seguridad",
+    "visibilidad"
+   ],
+   "use": [
+    "urbano",
+    "carretera"
+   ],
+   "level": 1,
+   "proc": "helmet",
+   "mount": {
+    "anchor": "gear",
+    "offset": [
+     0,
+     -0.13,
+     0.0
+    ]
+   },
+   "complements": [
+    "b-gloves-gel"
+   ],
+   "pros": [
+    "Piloto integrado"
+   ],
+   "cons": []
+  },
+  {
+   "id": "b-gloves-gel",
+   "world": "bike",
+   "category": "equipamiento",
+   "sub": "Guantes",
+   "name": "Gel Gloves",
+   "brand": "Nordvik",
+   "price": 24.9,
+   "stock": 30,
+   "description": "Guantes de medio dedo con almohadillas de gel.",
+   "specs": {
+    "Material": "Lycra y cuero sintético",
+    "Tallas": "S–XL"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "bike-*"
+   ],
+   "slot": null,
+   "tags": [
+    "comodidad"
+   ],
+   "use": [
+    "carretera",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [],
+   "cons": []
+  },
+  {
+   "id": "m-phone-pro",
+   "world": "moto",
+   "category": "navegacion",
+   "sub": "Soportes para teléfono",
+   "name": "Moto Phone Mount Pro",
+   "brand": "Kinetik",
+   "price": 49.9,
+   "stock": 20,
+   "description": "Soporte de teléfono de aluminio con amortiguador de vibraciones y cierre con bloqueo.",
+   "specs": {
+    "Material": "Aluminio y elastómero",
+    "Compatibilidad teléfono": "Pantallas de 5\" a 6,9\" (demo)",
+    "Peso": "160 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    },
+    {
+     "id": "sil",
+     "label": "Titanio",
+     "color": "#b8bec5"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "bar-center",
+   "tags": [
+    "comodidad",
+    "aventura",
+    "transporte"
+   ],
+   "use": [
+    "urbano",
+    "viaje"
+   ],
+   "level": 1,
+   "proc": "phoneMountMoto",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     -0.03,
+     0.07,
+     0
+    ],
+    "view": [
+     -0.75,
+     0.55,
+     0.55
+    ]
+   },
+   "complements": [
+    "m-tankbag-15"
+   ],
+   "pros": [
+    "Amortiguación de vibraciones"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-mirrors-barend",
+   "world": "moto",
+   "category": "retrovisores",
+   "sub": "Retrovisores",
+   "name": "Bar-end Mirrors Pro",
+   "brand": "Graniteline",
+   "price": 89.9,
+   "stock": 7,
+   "description": "Pareja de retrovisores plegables de aluminio mecanizado.",
+   "specs": {
+    "Material": "Aluminio CNC",
+    "Peso": "420 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    },
+    {
+     "id": "sil",
+     "label": "Titanio",
+     "color": "#b8bec5"
+    },
+    {
+     "id": "red",
+     "label": "Rojo deportivo",
+     "color": "#c8261e"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "mirrors",
+   "tags": [
+    "seguridad",
+    "estetica"
+   ],
+   "use": [
+    "urbano",
+    "viaje"
+   ],
+   "level": 1,
+   "proc": "motoMirrors",
+   "mount": {
+    "anchor": "mirrors",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "complements": [
+    "m-handguards"
+   ],
+   "pros": [
+    "Plegables"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-aux-led",
+   "world": "moto",
+   "category": "iluminacion",
+   "sub": "Luces auxiliares",
+   "name": "Aux LED Pods",
+   "brand": "Voltage Works",
+   "price": 189,
+   "stock": 6,
+   "description": "Par de faros auxiliares compactos con soportes para barras o horquilla.",
+   "specs": {
+    "Material": "Aluminio fundido",
+    "Dimensiones": "Ø 70 mm por faro",
+    "Peso": "610 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#121212"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "aux-lights",
+   "tags": [
+    "visibilidad",
+    "aventura",
+    "seguridad"
+   ],
+   "use": [
+    "viaje",
+    "montaña"
+   ],
+   "level": 2,
+   "proc": "auxLights",
+   "mount": {
+    "anchor": "forklow",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "light": {
+    "type": "aux",
+    "intensity": 1.0,
+    "angle": 0.5,
+    "color": "#fff1d6"
+   },
+   "complements": [
+    "m-headlight-enduro"
+   ],
+   "pros": [
+    "Amplía la luz en la simulación"
+   ],
+   "cons": [
+    "Precio"
+   ]
+  },
+  {
+   "id": "m-headlight-enduro",
+   "world": "moto",
+   "category": "iluminacion",
+   "sub": "Faros",
+   "name": "Enduro LED Headlight",
+   "brand": "Voltage Works",
+   "price": 129,
+   "stock": 9,
+   "description": "Máscara de faro LED para off-road con carcasa de polímero flexible.",
+   "specs": {
+    "Material": "Polímero flexible",
+    "Peso": "540 g"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#121212"
+    },
+    {
+     "id": "wht",
+     "label": "Blanco",
+     "color": "#e8e8e4"
+    },
+    {
+     "id": "org",
+     "label": "Naranja",
+     "color": "#e3570f"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "headlight",
+   "tags": [
+    "visibilidad",
+    "aventura",
+    "seguridad"
+   ],
+   "use": [
+    "montaña",
+    "viaje"
+   ],
+   "level": 2,
+   "proc": "enduroHeadlight",
+   "mount": {
+    "anchor": "headlight",
+    "offset": [
+     0.0,
+     -0.02,
+     0
+    ]
+   },
+   "light": {
+    "type": "front",
+    "intensity": 1.0,
+    "angle": 0.45,
+    "color": "#ffffff"
+   },
+   "complements": [
+    "m-aux-led",
+    "m-taillight"
+   ],
+   "pros": [
+    "Convierte la MX en apta para luz (demo)"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-taillight",
+   "world": "moto",
+   "category": "iluminacion",
+   "sub": "Pilotos",
+   "name": "Slim LED Tail",
+   "brand": "Voltage Works",
+   "price": 49.9,
+   "stock": 16,
+   "description": "Piloto trasero LED de perfil bajo para colín.",
+   "specs": {
+    "Material": "Policarbonato",
+    "Peso": "90 g"
+   },
+   "variants": [
+    {
+     "id": "smk",
+     "label": "Ahumado",
+     "color": "#222222"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "rear-light",
+   "tags": [
+    "visibilidad",
+    "seguridad"
+   ],
+   "use": [
+    "urbano",
+    "viaje"
+   ],
+   "level": 1,
+   "proc": "tailLight",
+   "mount": {
+    "anchor": "rear",
+    "offset": [
+     -0.1,
+     -0.05,
+     0
+    ],
+    "view": [
+     -1.1,
+     0.4,
+     0.8
+    ]
+   },
+   "light": {
+    "type": "rear",
+    "intensity": 1.0,
+    "color": "#ff1a10"
+   },
+   "complements": [
+    "m-headlight-enduro"
+   ],
+   "pros": [
+    "Perfil bajo"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-tankbag-15",
+   "world": "moto",
+   "category": "equipaje",
+   "sub": "Bolsas",
+   "name": "Tank Bag 15L",
+   "brand": "Trailform",
+   "price": 79.9,
+   "stock": 12,
+   "description": "Bolsa sobredepósito con funda de lluvia y ventana táctil.",
+   "specs": {
+    "Material": "Poliéster 1680D",
+    "Capacidad": "15 L",
+    "Peso": "1,1 kg"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#161616"
+    },
+    {
+     "id": "olv",
+     "label": "Verde militar",
+     "color": "#4b5536"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "tank",
+   "tags": [
+    "transporte",
+    "aventura",
+    "comodidad"
+   ],
+   "use": [
+    "viaje"
+   ],
+   "level": 1,
+   "proc": "tankBag",
+   "mount": {
+    "anchor": "tank",
+    "offset": [
+     -0.02,
+     0.0,
+     0
+    ]
+   },
+   "complements": [
+    "m-phone-pro"
+   ],
+   "pros": [
+    "Ventana táctil"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-topcase-45",
+   "world": "moto",
+   "category": "equipaje",
+   "sub": "Maletas",
+   "name": "Top Case 45L",
+   "brand": "Trailform",
+   "price": 219,
+   "stock": 5,
+   "description": "Baúl trasero de aluminio con placa de anclaje incluida.",
+   "specs": {
+    "Material": "Aluminio 1,5 mm",
+    "Capacidad": "45 L",
+    "Peso": "4,2 kg"
+   },
+   "variants": [
+    {
+     "id": "sil",
+     "label": "Aluminio",
+     "color": "#b8bec5"
+    },
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#1a1a1a"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "rear-top",
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "viaje"
+   ],
+   "level": 2,
+   "proc": "topCase",
+   "mount": {
+    "anchor": "rear",
+    "offset": [
+     0.12,
+     0.06,
+     0
+    ],
+    "view": [
+     -1.1,
+     0.4,
+     0.8
+    ]
+   },
+   "complements": [
+    "m-panniers-30"
+   ],
+   "pros": [
+    "Cabe un casco (demo)"
+   ],
+   "cons": [
+    "Incompatible con bolsa de colín"
+   ]
+  },
+  {
+   "id": "m-tailbag-20",
+   "world": "moto",
+   "category": "equipaje",
+   "sub": "Bolsas",
+   "name": "Tail Bag 20L",
+   "brand": "Trailform",
+   "price": 89.9,
+   "stock": 13,
+   "description": "Bolsa de colín estanca con cierre enrollable.",
+   "specs": {
+    "Material": "Lona de TPU",
+    "Capacidad": "20 L",
+    "Peso": "1,3 kg"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#161616"
+    },
+    {
+     "id": "org",
+     "label": "Naranja",
+     "color": "#d96416"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "rear-top",
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "viaje",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": "tailBag",
+   "mount": {
+    "anchor": "rear",
+    "offset": [
+     0.2,
+     0.06,
+     0
+    ],
+    "view": [
+     -1.1,
+     0.4,
+     0.8
+    ]
+   },
+   "complements": [
+    "m-panniers-30"
+   ],
+   "pros": [
+    "Sin placa de anclaje"
+   ],
+   "cons": [
+    "Incompatible con baúl"
+   ]
+  },
+  {
+   "id": "m-panniers-30",
+   "world": "moto",
+   "category": "equipaje",
+   "sub": "Maletas",
+   "name": "Side Cases 2×30L",
+   "brand": "Trailform",
+   "price": 349,
+   "stock": 4,
+   "description": "Pareja de maletas laterales de aluminio con soportes.",
+   "specs": {
+    "Material": "Aluminio 1,5 mm",
+    "Capacidad": "2 × 30 L",
+    "Peso": "9,8 kg (par)"
+   },
+   "variants": [
+    {
+     "id": "sil",
+     "label": "Aluminio",
+     "color": "#b8bec5"
+    },
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#1a1a1a"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "sides",
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "viaje"
+   ],
+   "level": 2,
+   "proc": "panniers",
+   "mount": {
+    "anchor": "sides",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "complements": [
+    "m-topcase-45"
+   ],
+   "pros": [
+    "Gran capacidad"
+   ],
+   "cons": [
+    "Aumenta la anchura"
+   ]
+  },
+  {
+   "id": "m-handguards",
+   "world": "moto",
+   "category": "proteccion",
+   "sub": "Protectores",
+   "name": "Shield Handguards",
+   "brand": "Moxa",
+   "price": 59.9,
+   "stock": 18,
+   "description": "Cubremanos de polímero con alma de aluminio.",
+   "specs": {
+    "Material": "Polímero + aluminio",
+    "Peso": "380 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#141414"
+    },
+    {
+     "id": "wht",
+     "label": "Blanco",
+     "color": "#e8e8e4"
+    },
+    {
+     "id": "org",
+     "label": "Naranja",
+     "color": "#e3570f"
+    },
+    {
+     "id": "red",
+     "label": "Rojo deportivo",
+     "color": "#c8261e"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "handguards",
+   "tags": [
+    "seguridad",
+    "aventura",
+    "competicion"
+   ],
+   "use": [
+    "montaña",
+    "circuito"
+   ],
+   "level": 1,
+   "proc": "handguards",
+   "mount": {
+    "anchor": "handlebar",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "complements": [
+    "m-skid-alu"
+   ],
+   "pros": [
+    "Protege manetas"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-skid-alu",
+   "world": "moto",
+   "category": "proteccion",
+   "sub": "Protectores",
+   "name": "Skid Plate 4mm",
+   "brand": "Moxa",
+   "price": 139,
+   "stock": 8,
+   "description": "Cubrecárter de aluminio de 4 mm.",
+   "specs": {
+    "Material": "Aluminio 5754, 4 mm",
+    "Peso": "1,6 kg"
+   },
+   "variants": [
+    {
+     "id": "sil",
+     "label": "Aluminio",
+     "color": "#aeb3b8"
+    },
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#1a1a1a"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "skid",
+   "tags": [
+    "seguridad",
+    "aventura",
+    "competicion"
+   ],
+   "use": [
+    "montaña"
+   ],
+   "level": 2,
+   "proc": "skidPlate",
+   "mount": {
+    "anchor": "protection",
+    "offset": [
+     -0.02,
+     -0.06,
+     -0.12
+    ]
+   },
+   "complements": [
+    "m-radiator-guard"
+   ],
+   "pros": [
+    "Protección de los bajos"
+   ],
+   "cons": [
+    "Peso"
+   ]
+  },
+  {
+   "id": "m-radiator-guard",
+   "world": "moto",
+   "category": "proteccion",
+   "sub": "Protectores",
+   "name": "Radiator Guards",
+   "brand": "Moxa",
+   "price": 79.9,
+   "stock": 10,
+   "description": "Rejillas protectoras de radiador en aluminio.",
+   "specs": {
+    "Material": "Aluminio",
+    "Peso": "520 g/par"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#1a1a1a"
+    },
+    {
+     "id": "sil",
+     "label": "Aluminio",
+     "color": "#aeb3b8"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "radiator",
+   "tags": [
+    "seguridad",
+    "aventura",
+    "competicion"
+   ],
+   "use": [
+    "montaña",
+    "circuito"
+   ],
+   "level": 2,
+   "proc": "radiatorGuard",
+   "mount": {
+    "anchor": "body",
+    "offset": [
+     0.06,
+     -0.08,
+     -0.2
+    ]
+   },
+   "complements": [
+    "m-skid-alu"
+   ],
+   "pros": [],
+   "cons": []
+  },
+  {
+   "id": "m-screen-rally",
+   "world": "moto",
+   "category": "proteccion",
+   "sub": "Cúpulas",
+   "name": "Rally Screen",
+   "brand": "Aerolux",
+   "price": 99,
+   "stock": 11,
+   "description": "Cúpula corta ahumada para conducción off-road.",
+   "specs": {
+    "Material": "Policarbonato 3 mm",
+    "Altura": "260 mm",
+    "Peso": "420 g"
+   },
+   "variants": [
+    {
+     "id": "smk",
+     "label": "Ahumada",
+     "color": "#2a2f35"
+    },
+    {
+     "id": "clr",
+     "label": "Transparente",
+     "color": "#d6e2ea"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "screen",
+   "tags": [
+    "comodidad",
+    "aventura"
+   ],
+   "use": [
+    "viaje",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": "windscreen",
+   "mount": {
+    "anchor": "screen",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "complements": [
+    "m-headlight-enduro"
+   ],
+   "pros": [
+    "Menos viento en el pecho (orientativo)"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-disclock",
+   "world": "moto",
+   "category": "antirrobo",
+   "sub": "Sistemas antirrobo",
+   "name": "Disc Lock 10",
+   "brand": "Graniteline",
+   "price": 69.9,
+   "stock": 21,
+   "description": "Bloqueo de disco con cable recordatorio. Se muestra montado en el disco delantero.",
+   "specs": {
+    "Material": "Acero templado",
+    "Bulón": "10 mm",
+    "Peso": "480 g"
+   },
+   "variants": [
+    {
+     "id": "ylw",
+     "label": "Amarillo",
+     "color": "#e8c21b"
+    },
+    {
+     "id": "red",
+     "label": "Rojo",
+     "color": "#c8261e"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "disc",
+   "tags": [
+    "seguridad"
+   ],
+   "use": [
+    "urbano",
+    "viaje"
+   ],
+   "level": 1,
+   "proc": "discLock",
+   "mount": {
+    "anchor": "disc",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "pros": [
+    "Muy visible"
+   ],
+   "cons": [
+    "Recordar quitarlo antes de arrancar"
+   ]
+  },
+  {
+   "id": "m-cover",
+   "world": "moto",
+   "category": "taller",
+   "sub": "Fundas",
+   "name": "Outdoor Cover",
+   "brand": "Moxa",
+   "price": 49.9,
+   "stock": 25,
+   "description": "Funda exterior transpirable con bolsa de transporte.",
+   "specs": {
+    "Material": "Poliéster 210D",
+    "Talla": "M / L / XL"
+   },
+   "variants": [
+    {
+     "id": "gry",
+     "label": "Gris",
+     "color": "#3a3a3a"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": null,
+   "tags": [
+    "seguridad"
+   ],
+   "use": [
+    "urbano"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [],
+   "cons": []
+  },
+  {
+   "id": "m-clean-kit",
+   "world": "moto",
+   "category": "taller",
+   "sub": "Limpieza",
+   "name": "Moto Care Kit",
+   "brand": "Moxa",
+   "price": 29.9,
+   "stock": 38,
+   "description": "Limpiador, lubricante de cadena y paño de microfibra.",
+   "specs": {
+    "Contenido": "Limpiador 1 L, lubricante 400 ml, paño"
+   },
+   "variants": [
+    {
+     "id": "std",
+     "label": "Estándar",
+     "color": "#2a2a2a"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": null,
+   "tags": [
+    "estetica"
+   ],
+   "use": [
+    "urbano",
+    "viaje",
+    "montaña"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [],
+   "cons": []
+  },
+  {
+   "id": "m-helmet-modular",
+   "world": "moto",
+   "category": "equipamiento",
+   "sub": "Cascos",
+   "name": "Modular Helmet M1",
+   "brand": "Nordvik",
+   "price": 249,
+   "stock": 6,
+   "description": "Casco modular con pantalla solar interior. Se muestra colgado del manillar.",
+   "specs": {
+    "Material": "Composite de fibra",
+    "Tallas": "XS–XXL",
+    "Peso": "1,55 kg (M)"
+   },
+   "variants": [
+    {
+     "id": "mbk",
+     "label": "Negro mate",
+     "color": "#171717"
+    },
+    {
+     "id": "wht",
+     "label": "Blanco",
+     "color": "#ecebe8"
+    },
+    {
+     "id": "gry",
+     "label": "Gris metálico",
+     "color": "#5d6166"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": "gear",
+   "tags": [
+    "seguridad",
+    "comodidad"
+   ],
+   "use": [
+    "urbano",
+    "viaje"
+   ],
+   "level": 1,
+   "proc": "helmetMoto",
+   "mount": {
+    "anchor": "gear",
+    "offset": [
+     0,
+     -0.2,
+     0.06
+    ]
+   },
+   "complements": [
+    "m-gloves-touring"
+   ],
+   "pros": [
+    "Pantalla solar"
+   ],
+   "cons": []
+  },
+  {
+   "id": "m-gloves-touring",
+   "world": "moto",
+   "category": "equipamiento",
+   "sub": "Guantes",
+   "name": "Touring Gloves",
+   "brand": "Nordvik",
+   "price": 59.9,
+   "stock": 22,
+   "description": "Guantes de cuero con refuerzos en nudillos.",
+   "specs": {
+    "Material": "Cuero de cabra",
+    "Tallas": "S–XXL"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": null,
+   "tags": [
+    "seguridad",
+    "comodidad"
+   ],
+   "use": [
+    "viaje",
+    "urbano"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [],
+   "cons": []
+  },
+  {
+   "id": "m-travel-kit",
+   "world": "moto",
+   "category": "equipaje",
+   "sub": "Accesorios de viaje",
+   "name": "Travel Compression Set",
+   "brand": "Trailform",
+   "price": 39.9,
+   "stock": 17,
+   "description": "Set de tres bolsas de compresión para maletas.",
+   "specs": {
+    "Contenido": "3 bolsas (5 / 8 / 12 L)"
+   },
+   "variants": [
+    {
+     "id": "blk",
+     "label": "Negro",
+     "color": "#151515"
+    }
+   ],
+   "compat": [
+    "moto-*"
+   ],
+   "slot": null,
+   "tags": [
+    "transporte",
+    "aventura"
+   ],
+   "use": [
+    "viaje"
+   ],
+   "level": 1,
+   "proc": null,
+   "pros": [],
+   "cons": []
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "Ready to Ride packs. 'discountPct' is a SIMULATED bundle saving for the demo and is labelled as such in the UI.",
+  "packs": [
+    { "id": "urban-essentials", "world": "bike", "name": "Urban Essentials", "discountPct": 10, "pitch": "Luz, candado y soporte: lo imprescindible para moverte por ciudad.", "items": ["b-front-400", "b-rear-pulse", "b-ulock", "b-phone-grip", "b-bell-brass"] },
+    { "id": "mountain-adventure", "world": "bike", "name": "Mountain Adventure", "discountPct": 12, "pitch": "Hidratación, agarre y autonomía para salir del asfalto.", "items": ["b-pedals-flat", "b-grips-ergo", "b-cage-carbon", "b-bottle-thermo", "b-bag-saddle", "b-tool-16"] },
+    { "id": "road-performance", "world": "bike", "name": "Road Performance", "discountPct": 10, "pitch": "Datos, luz potente y lo justo para rodar rápido.", "items": ["b-computer-c3", "b-front-1200", "b-rear-max", "b-cage-carbon", "b-bottle-thermo", "b-pump-mini"] },
+    { "id": "bike-night-rider", "world": "bike", "name": "Night Rider", "discountPct": 8, "pitch": "Ver y ser visto cuando cae el sol.", "items": ["b-front-1200", "b-rear-max", "b-helmet-aero", "b-mirror-barend"] },
+    { "id": "bike-safety", "world": "bike", "name": "Safety Pack", "discountPct": 8, "pitch": "Seguridad activa y pasiva en un solo paso.", "items": ["b-helmet-aero", "b-front-400", "b-rear-pulse", "b-mirror-barend", "b-bell-brass"] },
+    { "id": "bike-premium", "world": "bike", "name": "Premium Build", "discountPct": 15, "pitch": "La configuración completa de RIDE STUDIO para tu bicicleta.", "items": ["b-front-1200", "b-rear-max", "b-computer-c3", "b-bag-top", "b-rack-rear", "b-pannier-20", "b-grips-ergo", "b-pedals-flat", "b-helmet-aero"] },
+
+    { "id": "urban-rider", "world": "moto", "name": "Urban Rider", "discountPct": 10, "pitch": "Navegación, retrovisión y antirrobo para el día a día.", "items": ["m-phone-pro", "m-mirrors-barend", "m-disclock", "m-taillight"] },
+    { "id": "touring-experience", "world": "moto", "name": "Touring Experience", "discountPct": 12, "pitch": "Carga y confort para kilómetros largos.", "items": ["m-topcase-45", "m-panniers-30", "m-tankbag-15", "m-phone-pro", "m-screen-rally"] },
+    { "id": "adventure-pack", "world": "moto", "name": "Adventure Pack", "discountPct": 12, "pitch": "Protección y luz para salir de la carretera.", "items": ["m-skid-alu", "m-handguards", "m-radiator-guard", "m-aux-led", "m-tailbag-20"] },
+    { "id": "moto-night-rider", "world": "moto", "name": "Night Rider", "discountPct": 8, "pitch": "Faro, auxiliares y piloto para rodar de noche.", "items": ["m-headlight-enduro", "m-aux-led", "m-taillight"] },
+    { "id": "premium-protection", "world": "moto", "name": "Premium Protection", "discountPct": 10, "pitch": "Blindaje para la moto y para tus manos.", "items": ["m-skid-alu", "m-radiator-guard", "m-handguards", "m-disclock", "m-cover"] },
+    { "id": "ultimate-moto", "world": "moto", "name": "Ultimate Moto Build", "discountPct": 15, "pitch": "Todo lo que la moto puede llevar, en una sola configuración.", "items": ["m-headlight-enduro", "m-aux-led", "m-taillight", "m-screen-rally", "m-handguards", "m-skid-alu", "m-radiator-guard", "m-tankbag-15", "m-topcase-45", "m-panniers-30", "m-phone-pro", "m-mirrors-barend"] }
+  ]
+}
