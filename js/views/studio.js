@@ -72,6 +72,7 @@ export async function renderStudio(root, { params, query }) {
   S = { world, vehicleId, night, rig: null, zone: null, hotspot: null, filterCat: 'all', ab: null, split: null, xray: false, driver: false, showHotspots: true, garageId: query.garage || null };
   const build = getBuild(vehicleId);
   if (night) build.env = 'night';
+  else if (build.env === 'night') build.env = 'studio'; // Night Lab scene is not a default backdrop
 
   root.innerHTML = layout(world, night);
   updateViewCenter(false);

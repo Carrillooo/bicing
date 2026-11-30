@@ -75,8 +75,8 @@
         "Frame_Metal": { "color": "#9aa0a6", "metalness": 0.85, "roughness": 0.32 },
         "Rim": { "color": "#c9cdd2", "metalness": 1.0, "roughness": 0.22 },
         "Tire": { "color": "#141414", "metalness": 0.0, "roughness": 0.92 },
-        "Charcoal": { "color": "#1b1b1b", "metalness": 0.1, "roughness": 0.55 },
-        "Paint_Body": { "color": "#0c0c0c", "metalness": 0.1, "roughness": 0.35, "clearcoat": 0.8 },
+        "Charcoal": { "color": "#242426", "metalness": 0.1, "roughness": 0.55 },
+        "Paint_Body": { "color": "#1a1b1e", "metalness": 0.1, "roughness": 0.32, "clearcoat": 0.8 },
         "Paint_Accent": { "color": "#3a3f3a", "metalness": 0.3, "roughness": 0.45 }
       },
       "credit": "moto-mx"

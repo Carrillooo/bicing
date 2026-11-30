@@ -34,7 +34,7 @@ export function initEngine(canvas) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: E.dpr < 1.4, powerPreference: 'high-performance', alpha: false, stencil: false });
   r.setPixelRatio(E.dpr);
   r.outputColorSpace = THREE.SRGBColorSpace;
-  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMapping = THREE.NeutralToneMapping; // product-style: keeps colours and blacks readable
   r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = E.tier !== 'low';
   r.shadowMap.type = THREE.PCFShadowMap;

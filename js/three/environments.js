@@ -81,17 +81,16 @@ function noiseHills(color, { radius = 120, height = 26, seed = 1, z = 0 } = {}) 
 
 const B = {};
 B.studio = (g) => {
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 96), new THREE.MeshPhysicalMaterial({ color: '#0b0b0c', roughness: 0.5, metalness: 0.1, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.18 }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 96), new THREE.MeshPhysicalMaterial({ color: '#08080a', roughness: 0.82, metalness: 0.0, clearcoat: 0.15, clearcoatRoughness: 0.5, envMap: studioEnv(), envMapIntensity: 0.1 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
   // subtle light ring on the floor
   const ring = new THREE.Mesh(new THREE.RingGeometry(2.35, 2.37, 128), new THREE.MeshBasicMaterial({ color: '#3a3d42', transparent: true, opacity: 0.6 }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002; g.add(ring);
-  g.add(sky('#050506', '#121315', '#0a0a0b'));
-  g.add(keyLight('#ffffff', 2.2, [3, 6, 4]));
-  const rim = new THREE.SpotLight('#cfe0ff', 60, 20, 0.5, 0.8); rim.position.set(-4, 4, -3); rim.target.position.set(0, 0.6, 0); g.add(rim, rim.target);
-  const rim2 = new THREE.SpotLight('#ffffff', 40, 20, 0.55, 0.9); rim2.position.set(4, 3, -4); rim2.target.position.set(0, 0.6, 0); g.add(rim2, rim2.target);
-  const top = new THREE.SpotLight('#ffffff', 35, 16, 0.6, 1); top.position.set(0, 7, 0.5); top.target.position.set(0, 0, 0); g.add(top, top.target);
-  return { background: '#0a0a0b', fog: ['#0a0a0b', 9, 28], exposure: 1.05, envIntensity: 0.9, bloom: 0.18, env: 'studio' };
+  g.add(sky('#0c0d0f', '#2a2c31', '#17181b'));
+  g.add(keyLight('#ffffff', 2.6, [3, 6, 4]));
+  const rim = new THREE.SpotLight('#cfe0ff', 22, 20, 0.45, 0.8); rim.position.set(-4, 4, -3); rim.target.position.set(0, 0.6, 0); g.add(rim, rim.target);
+  const rim2 = new THREE.SpotLight('#ffffff', 16, 20, 0.45, 0.9); rim2.position.set(4, 3, -4); rim2.target.position.set(0, 0.6, 0); g.add(rim2, rim2.target);
+  return { background: '#17181b', fog: ['#17181b', 10, 32], exposure: 1.2, envIntensity: 1.25, rig: 1 };
 };
 B.garage = (g) => {
   const { map } = concreteTextures(); groundPlane(g, '#9a9a96', map, 18, 0.85);
@@ -108,7 +107,7 @@ B.garage = (g) => {
   g.add(keyLight('#fff6e8', 1.8, [2, 6, 3]));
   const fill = new THREE.PointLight('#ffd8a8', 6, 12); fill.position.set(-3, 3, 2); g.add(fill);
   const cool = new THREE.SpotLight('#cfe0ff', 50, 18, 0.6, 0.8); cool.position.set(3, 5, -2); cool.target.position.set(0, 0.5, 0); g.add(cool, cool.target);
-  return { background: '#101012', fog: ['#101012', 10, 30], exposure: 1.0, envIntensity: 0.7, bloom: 0.25, env: 'studio' };
+  return { background: '#141518', fog: ['#141518', 10, 30], exposure: 1.2, envIntensity: 1.0, rig: 0.9 };
 };
 function roadEnv(g, night) {
   roadStrip(g, { night });
@@ -124,14 +123,14 @@ function roadEnv(g, night) {
   }
   if (night) {
     g.add(sky('#02030a', '#0b1022', '#020203', { stars: 900 }));
-    const moon = new THREE.DirectionalLight('#9fb4ff', 0.25); moon.position.set(-5, 8, 4); g.add(moon);
-    g.add(new THREE.HemisphereLight('#1a2240', '#050505', 0.25));
-    return { background: '#03040a', fog: ['#05070f', 12, 70], exposure: 0.95, envIntensity: 0.06, bloom: 0.75, night: true };
+    const moon = new THREE.DirectionalLight('#a9bcff', 0.9); moon.position.set(-5, 8, 4); g.add(moon);
+    g.add(new THREE.HemisphereLight('#3a4a7a', '#0c0c10', 0.7));
+    return { background: '#05070f', fog: ['#070a14', 14, 75], exposure: 1.15, envIntensity: 0.35, night: true, rig: 0.45 };
   }
   g.add(sky('#3d6fb6', '#b9cde0', '#3b3f2f', { sun: { dir: [0.4, 0.5, 0.3], color: '#fff2d6' } }));
   g.add(keyLight('#fff3df', 2.6, [6, 9, 4], true, 6));
   g.add(new THREE.HemisphereLight('#bcd4ff', '#4a4a3a', 0.6));
-  return { background: '#b9cde0', fog: ['#b9cde0', 30, 160], exposure: 1.0, envIntensity: 0.6, bloom: 0.08 };
+  return { background: '#b9cde0', fog: ['#b9cde0', 30, 160], exposure: 1.05, envIntensity: 0.9, rig: 0.6 };
 }
 B.road = (g) => roadEnv(g, false);
 B.night = (g) => roadEnv(g, true);
@@ -151,7 +150,7 @@ B.city = (g) => {
   g.add(sky('#141a33', '#c0603a', '#16171a', { sun: { dir: [-0.6, 0.04, -0.8], color: '#ff8a4a' } }));
   g.add(keyLight('#ffb27a', 1.4, [-8, 4, -6], true, 6));
   g.add(new THREE.HemisphereLight('#6a7bb5', '#201a18', 0.6));
-  return { background: '#3a2a3a', fog: ['#4a3040', 25, 120], exposure: 1.0, envIntensity: 0.45, bloom: 0.45 };
+  return { background: '#3a2a3a', fog: ['#4a3040', 25, 120], exposure: 1.1, envIntensity: 0.8, rig: 0.7 };
 };
 B.mountain = (g) => {
   const { map } = dirtTextures(); groundPlane(g, '#7d8a5a', map, 40);
@@ -163,7 +162,7 @@ B.mountain = (g) => {
   g.add(sky('#4f86c6', '#cfe1ef', '#7d8a5a', { sun: { dir: [0.5, 0.6, 0.2], color: '#fff6e0' } }));
   g.add(keyLight('#fff6e6', 2.8, [6, 10, 5], true, 6));
   g.add(new THREE.HemisphereLight('#cfe1ff', '#5a6040', 0.7));
-  return { background: '#cfe1ef', fog: ['#cfe1ef', 30, 150], exposure: 1.0, envIntensity: 0.6, bloom: 0.06 };
+  return { background: '#cfe1ef', fog: ['#cfe1ef', 30, 150], exposure: 1.05, envIntensity: 0.9, rig: 0.5 };
 };
 B.circuit = (g) => {
   roadStrip(g, { width: 12, lanes: false }); groundPlane(g, '#3f6b33', null);
@@ -177,7 +176,7 @@ B.circuit = (g) => {
   g.add(sky('#3f74c0', '#d4e2ee', '#3f6b33', { sun: { dir: [0.3, 0.7, 0.4], color: '#fff6e0' } }));
   g.add(keyLight('#fff6e6', 3, [5, 10, 6], true, 6));
   g.add(new THREE.HemisphereLight('#cfe1ff', '#4a5a3a', 0.6));
-  return { background: '#d4e2ee', fog: ['#d4e2ee', 40, 170], exposure: 1.0, envIntensity: 0.6, bloom: 0.06 };
+  return { background: '#d4e2ee', fog: ['#d4e2ee', 40, 170], exposure: 1.05, envIntensity: 0.9, rig: 0.5 };
 };
 B.adventure = (g) => {
   const { map } = dirtTextures(); groundPlane(g, '#c08a5a', map, 50);
@@ -187,8 +186,22 @@ B.adventure = (g) => {
   g.add(sky('#2d3f6e', '#f08a4b', '#c08a5a', { sun: { dir: [-0.7, 0.08, -0.7], color: '#ffb066' } }));
   g.add(keyLight('#ffb27a', 2.6, [-8, 3.5, -5], true, 6));
   g.add(new THREE.HemisphereLight('#7a8ac0', '#6a4028', 0.7));
-  return { background: '#f08a4b', fog: ['#e49a6a', 25, 130], exposure: 1.0, envIntensity: 0.5, bloom: 0.2 };
+  return { background: '#f08a4b', fog: ['#e49a6a', 25, 130], exposure: 1.05, envIntensity: 0.8, rig: 0.6 };
 };
+
+// Photo-studio style lighting aimed at the vehicle, added to every environment (scaled per scene):
+// soft front key, opposite fill, two rims for the silhouette and a top light for the bodywork.
+function vehicleRig(g, k) {
+  if (!k) return;
+  const T = new THREE.Vector3(0, 0.6, 0);
+  const add = (light, pos) => { light.position.set(...pos); if (light.target) { light.target.position.copy(T); g.add(light.target); } g.add(light); };
+  add(new THREE.DirectionalLight('#ffffff', 1.6 * k), [3.5, 3.2, 3.8]);        // key, front-right
+  add(new THREE.DirectionalLight('#eef3ff', 1.0 * k), [-3.8, 2.0, 3.2]);       // fill, front-left
+  add(new THREE.DirectionalLight('#ffffff', 0.9 * k), [-3.5, 2.6, -3.8]);      // rim, back-left
+  add(new THREE.DirectionalLight('#ffffff', 0.9 * k), [3.5, 2.6, -3.8]);       // rim, back-right
+  add(new THREE.DirectionalLight('#ffffff', 0.8 * k), [0.3, 6, 0.2]);          // top
+  g.add(new THREE.HemisphereLight('#ffffff', '#3a3a3e', 0.5 * k));
+}
 
 export class EnvManager {
   constructor(scene) { this.scene = scene; this.group = new THREE.Group(); this.group.name = 'environment'; scene.add(this.group); this.current = null; this.cfg = null; }
@@ -197,6 +210,7 @@ export class EnvManager {
     this.clear();
     const fn = B[id] || B.studio;
     this.cfg = fn(this.group); this.current = id;
+    vehicleRig(this.group, this.cfg.rig ?? 0.6);
     const s = this.scene;
     s.background = new THREE.Color(this.cfg.background);
     s.fog = this.cfg.fog ? new THREE.Fog(this.cfg.fog[0], this.cfg.fog[1], this.cfg.fog[2]) : null;
