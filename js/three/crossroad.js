@@ -1,6 +1,6 @@
 // HOME — "The Crossroad": two lanes leave a single road and split into two worlds.
 import * as THREE from 'three';
-import { E } from './engine.js';
+import { E, refreshShadows, invalidate } from './engine.js';
 import { asphaltTextures, dashTexture, contactShadowTexture } from './materials.js';
 import { PALETTE } from '../config/brand.js';
 import { gsap } from '../core/gsap.js';
@@ -84,7 +84,7 @@ export class Crossroad {
 
     // lights
     const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(2, 8, 6); key.castShadow = true;
-    const s = E.tier === 'low' ? 1024 : 2048; key.shadow.mapSize.set(s, s);
+    key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
     g.add(key);
     g.add(new THREE.HemisphereLight('#8da0c0', '#080808', 0.35));
@@ -96,11 +96,11 @@ export class Crossroad {
     }
 
     // dust particles
-    const n = E.tier === 'low' ? 250 : 600, pos = new Float32Array(n * 3), spd = new Float32Array(n);
+    const n = E.tier === 'low' ? 120 : 260, pos = new Float32Array(n * 3), spd = new Float32Array(n);
     for (let i = 0; i < n; i++) { pos.set([(Math.random() - 0.5) * 18, Math.random() * 4, (Math.random() - 0.5) * 16 - 2], i * 3); spd[i] = 0.05 + Math.random() * 0.15; }
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     this.dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: '#c9ccd2', size: 0.018, transparent: true, opacity: 0.45, depthWrite: false }));
-    this.dustSpeed = spd; g.add(this.dust);
+    g.add(this.dust);
 
     // vehicle slots on each lane
     const shadowTex = contactShadowTexture();
@@ -133,15 +133,21 @@ export class Crossroad {
     scene.fog = new THREE.Fog('#0b0c0e', 14, 70);
     scene.environmentIntensity = 0.55;
     E.renderer.toneMappingExposure = 1.0;
-    E.bloom.strength = E.tier === 'low' ? 0 : 0.22;
     E.controls.enabled = false;
-    E.camera.fov = innerWidth < 760 ? 46 : 32; E.camera.updateProjectionMatrix();
-    E.camera.position.copy(this.camBase()); E.camera.lookAt(LOOK_BASE);
+    E.camera.fov = innerWidth / innerHeight < 1 ? 40 : 32; E.camera.updateProjectionMatrix();
+    E.camera.position.copy(this.camBase()); E.camera.lookAt(LOOK_BASE); this._look = LOOK_BASE.clone();
     this.active = true;
+    refreshShadows();
   }
   leave(scene) { scene.remove(this.group); this.active = false; }
 
-  camBase() { const v = CAM_BASE.clone(); const a = innerWidth / innerHeight; if (a < 1) { v.set(0, 2.5, 7.6 / Math.max(a, 0.42) * 0.95); } else if (innerWidth < 760) { v.set(0, 2.0, 12); } return v; }
+  // Camera distance that keeps both vehicles (x ≈ ±3.3 m incl. margin) inside the frame at any aspect ratio.
+  camBase() {
+    const aspect = innerWidth / innerHeight;
+    const tanH = Math.tan(THREE.MathUtils.degToRad(E.camera.fov / 2)) * aspect;
+    const z = Math.max(CAM_BASE.z, 3.4 / tanH + 0.6);
+    return new THREE.Vector3(0, CAM_BASE.y + (z - CAM_BASE.z) * 0.12, z);
+  }
 
   setHover(world) { this.target.bike = world === 'bike' ? 1 : world ? -0.6 : 0; this.target.moto = world === 'moto' ? 1 : world ? -0.6 : 0; this.hover = world; }
 
@@ -163,37 +169,32 @@ export class Crossroad {
     return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight };
   }
 
-  update(dt, t) {
-    if (!this.active) return;
-    this.sky.uniforms.uTime.value = t;
+  // Returns true while something is still moving (so the engine keeps rendering).
+  update(dt) {
+    if (!this.active) return false;
+    if (this.busy) return true;
     const k = 1 - Math.pow(0.0015, dt);
+    let moving = false;
     for (const w of ['bike', 'moto']) {
-      this.focus[w] += (this.target[w] - this.focus[w]) * k;
+      const d = this.target[w] - this.focus[w];
+      if (Math.abs(d) > 0.002) { moving = true; this.focus[w] += d * k; } else this.focus[w] = this.target[w];
       const f = this.focus[w];
       this.spots[w].intensity = 30 + f * 34;
       this.spots[w + 'Rim'].intensity = 18 + f * 22;
       this.lanes[w].lineMat.emissiveIntensity = Math.max(0, f) * 1.6;
       this.lanes[w].glow.opacity = Math.max(0, f) * 0.06;
-      this.slots[w].shadow.material.opacity = 0.85;
     }
-    // dust drift
-    const p = this.dust.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) { let y = p.getY(i) + this.dustSpeed[i] * dt * 0.3; let x = p.getX(i) + Math.sin(t * 0.3 + i) * dt * 0.05; if (y > 4) y = 0; p.setXYZ(i, x, y, p.getZ(i)); }
-    p.needsUpdate = true;
-    if (this.busy) return;
-    // camera: gentle breathing + hover bias + pointer parallax
+    // camera: hover bias + pointer parallax (no idle animation → no frames when nothing happens)
     const base = this.camBase();
-    const bias = (this.focus.moto - this.focus.bike) * 0.9;
+    const narrow = innerWidth / innerHeight < 1;
+    const bias = (this.focus.moto - this.focus.bike) * (narrow ? 0.25 : 0.9);
     this.parallax.lerp(this.pointer, 1 - Math.pow(0.02, dt));
-    const tx = base.x + bias + this.parallax.x * 0.35 + Math.sin(t * 0.25) * 0.08;
-    const ty = base.y + this.parallax.y * 0.15 + Math.sin(t * 0.31) * 0.04;
-    const tz = base.z - Math.max(this.focus.bike, this.focus.moto) * 0.9;
-    E.camera.position.x += (tx - E.camera.position.x) * k;
-    E.camera.position.y += (ty - E.camera.position.y) * k;
-    E.camera.position.z += (tz - E.camera.position.z) * k;
+    const target = new THREE.Vector3(base.x + bias + this.parallax.x * 0.35, base.y + this.parallax.y * 0.15, base.z - Math.max(this.focus.bike, this.focus.moto) * (narrow ? 0.3 : 0.9));
+    if (E.camera.position.distanceToSquared(target) > 1e-6) { moving = true; E.camera.position.lerp(target, k); }
     const look = LOOK_BASE.clone(); look.x += bias * 1.4;
-    this._look = (this._look || look.clone()).lerp(look, k);
+    if (this._look.distanceToSquared(look) > 1e-6) { moving = true; this._look.lerp(look, k); }
     E.camera.lookAt(this._look);
+    return moving;
   }
 
   // Cinematic ride-out. Calls `onSwap` at the cut, returns a promise resolved when the vehicle has left.
@@ -209,7 +210,8 @@ export class Crossroad {
     slot.group.getWorldPosition(world0);
     let lastT = slot.t;
     return new Promise(resolve => {
-      const tl = gsap.timeline({ onComplete: () => { resolve(); } });
+      E.renderer.shadowMap.autoUpdate = true; // vehicle moves: live shadows for the ride-out only
+      const tl = gsap.timeline({ onComplete: () => { E.renderer.shadowMap.autoUpdate = false; resolve(); } });
       tl.to(this.spots[other], { intensity: 4, duration: 0.6 }, 0);
       tl.to(state, {
         t: Math.min(1, slot.t + 0.2), duration, ease: 'power2.in',
@@ -235,6 +237,6 @@ export class Crossroad {
       const p = lane.curve.getPointAt(s.t), tg = lane.curve.getTangentAt(s.t);
       s.group.position.copy(p); s.group.rotation.y = Math.atan2(-tg.z, tg.x);
     }
-    this.busy = false; this.setHover(null);
+    this.busy = false; this.setHover(null); refreshShadows();
   }
 }

@@ -3,7 +3,7 @@
 // when switching, so the configuration is always preserved.
 import * as THREE from 'three';
 import { asphaltTextures, concreteTextures, dirtTextures, dashTexture } from './materials.js';
-import { E, studioEnv } from './engine.js';
+import { E, studioEnv, refreshShadows } from './engine.js';
 
 export const ENVIRONMENTS = [
   { id: 'studio', label: 'Estudio premium negro' },
@@ -40,7 +40,7 @@ function sky(top, mid, bottom, { stars = 0, sun = null } = {}) {
 function keyLight(color, intensity, pos, shadow = true, size = 4) {
   const l = new THREE.DirectionalLight(color, intensity); l.position.set(...pos);
   if (shadow) {
-    l.castShadow = true; const s = E.tier === 'low' ? 1024 : 2048; l.shadow.mapSize.set(s, s);
+    l.castShadow = true; l.shadow.mapSize.set(1024, 1024);
     Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 0.5, far: 40 });
     l.shadow.bias = -0.0004; l.shadow.normalBias = 0.02; l.shadow.radius = 4;
   }
@@ -203,7 +203,7 @@ export class EnvManager {
     s.environment = studioEnv();
     s.environmentIntensity = this.cfg.envIntensity ?? 1;
     E.renderer.toneMappingExposure = this.cfg.exposure ?? 1;
-    E.bloom.strength = E.tier === 'low' ? 0 : (this.cfg.bloom ?? 0.2);
+    refreshShadows();
     return this.cfg;
   }
   clear() {

@@ -1,6 +1,6 @@
 // STUDIO — 3D side of Bike Studio / Moto Studio / Night Lab.
 import * as THREE from 'three';
-import { E } from './engine.js';
+import { E, refreshShadows, invalidate } from './engine.js';
 import { EnvManager } from './environments.js';
 import { contactShadowTexture } from './materials.js';
 import { gsap } from '../core/gsap.js';
@@ -36,7 +36,7 @@ export class Studio {
     if (!this.env) this.env = new EnvManager(scene);
     scene.add(this.root); this.active = true;
     E.controls.enabled = true; E.controls.autoRotate = false; E.controls.autoRotateSpeed = 0.6;
-    E.camera.fov = innerWidth < 760 ? 42 : 30; E.camera.updateProjectionMatrix();
+    E.camera.fov = innerWidth / innerHeight < 1 ? 38 : 30; E.camera.updateProjectionMatrix();
   }
   leave(scene) {
     scene.remove(this.root); this.active = false; E.controls.enabled = false;
@@ -53,6 +53,7 @@ export class Studio {
     this.contact.scale.set(size.x * 1.35, Math.max(size.z * 2.4, 0.9), 1);
     this.buildMarkers();
     this.rebuildLights();
+    refreshShadows();
   }
 
   setEnv(id) { const cfg = this.env.set(id); this.night = !!cfg.night; this.contact.material.opacity = cfg.night ? 0.5 : 0.9; this.rebuildLights(); return cfg; }
@@ -60,7 +61,15 @@ export class Studio {
   fly(view, { duration = 1.1 } = {}) {
     const v = typeof view === 'string' ? VIEWS[view] : view;
     const pos = V(v.pos), tgt = V(v.target);
-    if (innerWidth < 760) pos.sub(tgt).multiplyScalar(1.25).add(tgt);
+    if (typeof view === 'string' && view !== 'detail') {
+      // keep the whole vehicle inside the free (uncovered) part of the screen
+      const W = E.canvas.clientWidth || innerWidth, H = E.canvas.clientHeight || innerHeight;
+      const tanV = Math.tan(THREE.MathUtils.degToRad(E.camera.fov / 2));
+      const fw = E.view.fw ?? 1, fh = E.view.fh ?? 1;
+      const need = Math.max(1.3 / (tanV * fw * W / H), 0.8 / (tanV * fh));
+      const off = pos.clone().sub(tgt), len = off.length();
+      if (need > len) pos.copy(tgt).add(off.multiplyScalar(need / len));
+    }
     if (prefersReducedMotion()) duration = 0.01;
     gsap.killTweensOf(E.camera.position); gsap.killTweensOf(E.controls.target);
     gsap.to(E.camera.position, { x: pos.x, y: pos.y, z: pos.z, duration, ease: 'power3.inOut' });
@@ -124,6 +133,7 @@ export class Studio {
     if (!on) this.setExplode(0);
   }
   setExplode(k) {
+    refreshShadows();
     this.explode = k; const rig = this.rig; if (!rig) return;
     rig.installed.forEach(({ obj }, pid) => {
       const a = rig.anchor(obj.userData.mountAnchor || rig.rig && Object.keys(rig.rig.anchors)[0]);
@@ -195,8 +205,10 @@ export class Studio {
       (obj.userData.lenses || []).forEach(m => { m.userData.lightType = type; });
     }
     this.applyLightLevels();
+    refreshShadows();
   }
   applyLightLevels() {
+    invalidate(200);
     const nightK = this.night ? 1 : 0.35;
     this.lightGroup.children.forEach(c => {
       const t = c.userData.type; if (!t) return;
@@ -219,9 +231,10 @@ export class Studio {
     }
   }
 
-  update(dt) {
-    if (!this.active) return;
+  update() {
+    if (!this.active) return false;
     if (this.rig) this.contact.position.x = this.rig.root.position.x;
-    if (this.xray && this.markers.visible) { const s = 1 + Math.sin(performance.now() / 300) * 0.15; this.markers.children.forEach(m => m.scale.setScalar(s)); }
+    if (this.xray && this.markers.visible) { const s = 1 + Math.sin(performance.now() / 300) * 0.15; this.markers.children.forEach(m => m.scale.setScalar(s)); return true; }
+    return false;
   }
 }

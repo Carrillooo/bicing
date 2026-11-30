@@ -106,6 +106,14 @@ ride-studio/
 
 **Preparado para crecer.** `js/core/data.js` y `js/core/store.js` son los únicos puntos que habría que cambiar para conectar Supabase/PostgreSQL o una API de inventario. El carrito (`js/commerce/cart.js`) es lógica pura que puede pasar a un endpoint, y `createOrder` es donde iría Stripe. La separación por módulos se traslada tal cual a Next.js + TypeScript.
 
+## Rendimiento
+
+- **Render bajo demanda:** solo se dibuja un fotograma cuando algo se mueve (cámara, animación o interacción). Con la escena quieta, la GPU no trabaja.
+- **Sin post-procesado:** no hay bloom ni pasada extra a pantalla completa.
+- **Sombras en caché:** solo se recalculan cuando cambia la escena. Durante la transición se actualizan en vivo.
+- **Píxeles limitados:** el pixel ratio tiene un tope (1,5 en Retina) y baja automáticamente si los fotogramas son lentos.
+- **Encuadre:** el vehículo se centra en la zona libre entre paneles mediante el desplazamiento de vista de la cámara. La distancia se ajusta para que entre completo.
+
 ## Calidad verificada
 
 Probado en Chromium headless (renderizado por software) a 1440×900 y en emulación móvil de 390×844:

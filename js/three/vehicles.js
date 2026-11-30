@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { DB, vehicle as vehicleDef, product as productDef, variantOf } from '../core/data.js';
 import { makePaintable, applyPaint, clearPaint } from './materials.js';
 import { buildAccessory } from './accessories.js';
-import { disposeObject } from './engine.js';
+import { disposeObject, refreshShadows } from './engine.js';
 import { gsap } from '../core/gsap.js';
 
 const loader = new GLTFLoader();
@@ -184,15 +184,16 @@ export class VehicleRig {
       const to = obj.position.clone();
       obj.position.add(n); obj.scale.setScalar(0.001);
       gsap.to(obj.position, { x: to.x, y: to.y, z: to.z, duration: 0.7, ease: 'expo.out' });
-      gsap.to(obj.scale, { x: 1, y: 1, z: 1, duration: 0.55, ease: 'back.out(1.6)' });
+      gsap.to(obj.scale, { x: 1, y: 1, z: 1, duration: 0.55, ease: 'back.out(1.6)', onComplete: refreshShadows });
     }
+    refreshShadows();
     return obj;
   }
 
   uninstall(productId, { animate = true } = {}) {
     const it = this.installed.get(productId); if (!it) return;
     this.installed.delete(productId);
-    const done = () => { this.mounts.remove(it.obj); disposeObject(it.obj); };
+    const done = () => { this.mounts.remove(it.obj); disposeObject(it.obj); refreshShadows(); };
     if (animate) gsap.to(it.obj.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.3, ease: 'power2.in', onComplete: done }); else done();
   }
 

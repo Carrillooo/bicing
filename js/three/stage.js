@@ -1,6 +1,6 @@
 // Stage orchestrator: owns the Crossroad (home) and the Studio, moves vehicle rigs between them
 // and runs the world-transition timeline.
-import { E, start, stop, initEngine } from './engine.js';
+import { E, start, stop, initEngine, refreshShadows, setViewCenter } from './engine.js';
 import { Crossroad } from './crossroad.js';
 import { Studio } from './studio.js';
 import { getVehicle } from './vehicles.js';
@@ -37,11 +37,13 @@ export const stage = {
     if (!this.ready) return;
     this.leaveStudio();
     this.canvas.classList.remove('hidden');
+    E.view.fw = 1; E.view.fh = 1; setViewCenter(0.5, 0.5);
     this.crossroad.enter(E.scene); this.crossroad.resetSlots();
     this.mode = 'home'; start();
     const [b, m] = await Promise.all([this.homeRig('bike'), this.homeRig('moto')]);
     if (this.mode !== 'home') return { bike: b, moto: m };
     this.crossroad.attach('bike', b); this.crossroad.attach('moto', m);
+    refreshShadows();
     // home rigs mirror the saved builds
     for (const [w, rig] of [['bike', b], ['moto', m]]) { const bd = getBuild(state.activeVehicle[w]); rig.applyPaintState(bd.paint); rig.syncAccessories(bd.accessories); }
     return { bike: b, moto: m };
@@ -69,6 +71,7 @@ export const stage = {
   mountStudio(rig) {
     if (this.mode !== 'studio') this.studio.enter(E.scene);
     this.mode = 'studio';
+    setViewCenter(E.view.cx, E.view.cy);
     this.canvas.classList.remove('hidden'); start();
     const b = getBuild(rig.id);
     this.studio.setEnv(b.env || 'studio');
@@ -95,7 +98,8 @@ export const stage = {
           rig.root.position.x = from.x;
           E.camera.position.set(1.6, 1.0, 5.2); E.controls.target.set(-0.4, 0.6, 0);
           this.studio.fly('threeQuarter', { duration: 1.5 });
-          gsap.to(from, { x: 0, duration: 1.35, ease: 'power3.out', onUpdate: () => { rig.root.position.x = from.x; rig.spin(from.x - last); last = from.x; } });
+          E.renderer.shadowMap.autoUpdate = true;
+          gsap.to(from, { x: 0, duration: 1.35, ease: 'power3.out', onUpdate: () => { rig.root.position.x = from.x; rig.spin(from.x - last); last = from.x; }, onComplete: () => { E.renderer.shadowMap.autoUpdate = false; refreshShadows(); } });
           veil.classList.remove('on');
           setTimeout(() => veil.classList.remove('bike', 'moto'), 700);
           gsap.delayedCall(0.6, () => onReveal?.());
@@ -106,5 +110,5 @@ export const stage = {
     await ride; await swapped;
   },
 
-  off() { this.leaveHome(); this.leaveStudio(); this.mode = 'off'; stop(); this.canvas?.classList.add('hidden'); },
+  off() { this.leaveHome(); this.leaveStudio(); this.mode = 'off'; stop(); this.canvas?.classList.add('hidden'); setViewCenter(0.5, 0.5); },
 };

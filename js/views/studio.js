@@ -4,7 +4,7 @@ import { DB, product, vehicle, isCompatible, variantOf, has3D, categoryLabel, st
 import { state, update, getBuild, prefersReducedMotion } from '../core/store.js';
 import { navigate } from '../core/router.js';
 import { stage } from '../three/stage.js';
-import { E } from '../three/engine.js';
+import { E, setViewCenter } from '../three/engine.js';
 import { VIEWS } from '../three/studio.js';
 import { ENVIRONMENTS } from '../three/environments.js';
 import { PAINTS, FINISHES } from '../three/materials.js';
@@ -74,6 +74,7 @@ export async function renderStudio(root, { params, query }) {
   if (night) build.env = 'night';
 
   root.innerHTML = layout(world, night);
+  updateViewCenter(false);
   const el = root.querySelector('.studio');
   el.classList.add('pre');
 
@@ -99,6 +100,8 @@ export async function renderStudio(root, { params, query }) {
 
 function cleanup() {
   E.overlayHooks.delete(hotspotTick);
+  removeEventListener('resize', onResize);
+  gsap.killTweensOf(E.view); E.view.fw = 1; E.view.fh = 1; setViewCenter(0.5, 0.5);
   stage.studio.setSplit(null);
   if (S?.xray) stage.studio.setXray(false);
   if (S?.driver) stage.studio.setDriver(false);
@@ -203,6 +206,8 @@ async function afterRig(el) {
   buildHotspots(el);
   document.addEventListener('keydown', keys);
   document.addEventListener('fullscreenchange', onFs);
+  addEventListener('resize', onResize);
+  updateViewCenter(false);
 }
 
 function creditLine(def) {
@@ -459,9 +464,9 @@ function toggleSplit(el, on) {
 function bindStudio(el) {
   el.addEventListener('click', async (e) => {
     const tg = e.target.closest('[data-toggle]');
-    if (tg) { const p = el.querySelector('#panel-' + tg.dataset.toggle); p.classList.toggle('collapsed'); el.classList.toggle('col-' + tg.dataset.toggle, p.classList.contains('collapsed')); return; }
+    if (tg) { const p = el.querySelector('#panel-' + tg.dataset.toggle); p.classList.toggle('collapsed'); el.classList.toggle('col-' + tg.dataset.toggle, p.classList.contains('collapsed')); updateViewCenter(); return; }
     const sh = e.target.closest('[data-sheet]');
-    if (sh) { const k = 'sheet-' + sh.dataset.sheet; const was = el.classList.contains(k); el.classList.remove('sheet-left', 'sheet-right'); if (!was) el.classList.add(k); return; }
+    if (sh) { const k = 'sheet-' + sh.dataset.sheet; const was = el.classList.contains(k); el.classList.remove('sheet-left', 'sheet-right'); if (!was) el.classList.add(k); updateViewCenter(); return; }
     const z = e.target.closest('[data-zone]');
     if (z) { S.zone = z.dataset.zone; $$('[data-zone]', el).forEach(b => b.classList.toggle('on', b === z)); markPaint(el); return; }
     const pb = e.target.closest('[data-paint]');
@@ -582,3 +587,34 @@ async function importGLB(file) {
   toast('Modelo importado para esta sesión. Si mira hacia atrás, usa “Girar 180°”.');
   renderAgain();
 }
+
+// ── Keep the vehicle centred in the part of the screen not covered by panels / bars.
+// Uses offset* geometry (ignores CSS transforms), so it is correct even while panels animate.
+function freeRect(el) {
+  const W = innerWidth, H = innerHeight;
+  let l = 0, r = W, t = document.getElementById('topbar')?.offsetHeight || 60, b = H;
+  const bar = el.querySelector('.build-bar'); if (bar) b = Math.min(b, bar.offsetTop - 8);
+  const pl = el.querySelector('#panel-left'), pr = el.querySelector('#panel-right');
+  if (innerWidth > 900 && !el.classList.contains('is-full')) {
+    if (pl && !pl.classList.contains('collapsed')) l = pl.offsetLeft + pl.offsetWidth;
+    if (pr && !pr.classList.contains('collapsed')) r = pr.offsetLeft;
+    const ctl = el.querySelector('.stage-ctl'); if (ctl) b = Math.min(b, ctl.offsetTop - 6);
+  } else {
+    const open = el.classList.contains('sheet-left') ? pl : el.classList.contains('sheet-right') ? pr : null;
+    if (open) b = Math.min(b, open.offsetTop - 6);
+    else { const ctl = el.querySelector('.stage-ctl'); if (ctl) b = Math.min(b, ctl.offsetTop - 6); }
+  }
+  if (r - l < 160) { l = 0; r = W; } // panels overlap: fall back to full width
+  return { l, r, t, b, W, H };
+}
+function updateViewCenter(animate = true) {
+  const el = $('.studio'); if (!el) return;
+  const { l, r, t, b, W, H } = freeRect(el);
+  const to = { cx: (l + r) / 2 / W, cy: (t + b) / 2 / H, fw: (r - l) / W, fh: Math.max(0.2, (b - t) / H) };
+  gsap.killTweensOf(E.view);
+  if (stage.mode !== 'studio') { Object.assign(E.view, to); return; } // applied when the studio mounts
+  if (!animate || prefersReducedMotion()) { Object.assign(E.view, to); setViewCenter(to.cx, to.cy); return; }
+  gsap.to(E.view, { ...to, duration: 0.5, ease: 'power2.out', onUpdate: () => setViewCenter(E.view.cx, E.view.cy) });
+}
+let rsT = 0;
+function onResize() { clearTimeout(rsT); rsT = setTimeout(() => updateViewCenter(false), 80); }
